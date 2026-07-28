@@ -1,0 +1,6 @@
+Conversation context:
+[2026-07-24T13:18:17.065167+00:00] Speaker 1: Hello.
+[2026-07-24T13:18:23.854809+00:00] Speaker 1: Could you tell me about MCP?
+
+Detected question:
+Could you tell me about MCP?
