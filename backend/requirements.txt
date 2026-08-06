@@ -5,3 +5,9 @@ openai
 httpx
 pydantic
 mlflow
+sqlalchemy>=2.0,<2.1
+alembic
+aiosqlite
+pypdf
+python-docx
+python-multipart

@@ -7,6 +7,8 @@ export type TranscriptItem = {
 };
 
 export type ServerMessage =
+  | { type: "session.started"; interviewId: string }
+  | { type: "timeline.snapshot"; items: TranscriptItem[] }
   | { type: "transcript.partial"; text: string }
   | { type: "transcript.final"; item: TranscriptItem }
   | { type: "answer.started"; questionId: string }
@@ -24,10 +26,11 @@ type SocketHandlers = {
 export class ConversationSocket {
   private socket?: WebSocket;
 
-  connect(handlers: SocketHandlers) {
+  connect(handlers: SocketHandlers, interviewId?: string) {
     const protocol = window.location.protocol === "https:" ? "wss" : "ws";
     const host = import.meta.env.VITE_API_HOST ?? window.location.host;
-    this.socket = new WebSocket(`${protocol}://${host}/ws/conversation`);
+    const query = interviewId ? `?interviewId=${encodeURIComponent(interviewId)}` : "";
+    this.socket = new WebSocket(`${protocol}://${host}/ws/conversation${query}`);
     this.socket.onopen = handlers.onOpen;
     this.socket.onclose = handlers.onClose;
     this.socket.onerror = handlers.onError;

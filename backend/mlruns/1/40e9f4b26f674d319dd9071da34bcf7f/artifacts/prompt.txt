@@ -1,0 +1,5 @@
+Conversation context:
+[2026-08-06T12:30:04.163401+00:00] Speaker 1: What is the recent project you have been working on?
+
+Detected question:
+What is the recent project you have been working on?

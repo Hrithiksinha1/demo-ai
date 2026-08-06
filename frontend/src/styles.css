@@ -49,6 +49,35 @@ button:disabled {
   line-height: 1;
 }
 
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.tab-nav {
+  display: flex;
+  gap: 8px;
+  max-width: 1220px;
+  margin: 0 auto 24px;
+}
+
+.tab-button {
+  border: 1px solid #263344;
+  border-radius: 6px;
+  padding: 10px 16px;
+  background: rgba(15, 23, 42, 0.9);
+  color: #a8b6c7;
+  font-weight: 700;
+}
+
+.tab-button.active {
+  border-color: #0ea5e9;
+  background: #0ea5e9;
+  color: #ffffff;
+}
+
 .eyebrow {
   margin: 0 0 6px;
   color: #9fb5c8;
@@ -217,6 +246,61 @@ button:disabled {
   margin: 0;
   padding: 0 18px 18px;
   color: #fca5a5;
+}
+
+.resume-body {
+  padding: 18px;
+  display: grid;
+  gap: 16px;
+}
+
+.upload-control {
+  display: inline-block;
+  width: fit-content;
+}
+
+.upload-control input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.upload-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-radius: 6px;
+  padding: 0 18px;
+}
+
+.resume-history {
+  display: grid;
+  gap: 10px;
+}
+
+.resume-item {
+  border-left: 3px solid #38bdf8;
+  padding: 12px 14px;
+  background: #111827;
+  color: #f8fafc;
+  display: grid;
+  gap: 10px;
+}
+
+.resume-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.answer-text {
+  margin: 8px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid #263344;
+  color: #bae6fd;
+  line-height: 1.55;
 }
 
 @media (max-width: 880px) {

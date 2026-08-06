@@ -14,7 +14,10 @@ export async function healthCheck() {
 export async function getSpeechToken(): Promise<SpeechToken> {
   const response = await fetch(`${apiBase}/api/speech-token`);
   if (!response.ok) {
-    throw new Error("Unable to fetch Azure Speech token.");
+    // The backend explains what is actually wrong (missing key, rejected key);
+    // passing that through beats a generic failure the user cannot act on.
+    const body = await response.json().catch(() => null);
+    throw new Error(body?.detail ?? "Unable to fetch Azure Speech token.");
   }
   return response.json();
 }
